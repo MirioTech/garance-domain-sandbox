@@ -1,23 +1,13 @@
-name: Main
+name: Main deployment
 
-# Bac à sable ReleaseKit : aucun déploiement réel, les jobs n'écrivent qu'une ligne.
-# - un run `main` réussi = dernier déploiement de test du dépôt (ReleaseKit, webhook `workflow_run`)
-# - `deploy-uat` : automatique ; `deploy-prod` : environnement `production` avec relecture requise,
-#   que ReleaseKit approuve depuis sa page Deploy.
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches:
+      - main
 
 jobs:
-  deploy-uat:
+  deploy-test:
     runs-on: ubuntu-latest
+    environment: test
     steps:
-      - run: echo "déployé en UAT sur $GITHUB_SHA"
-
-  deploy-prod:
-    needs: deploy-uat
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - run: echo "déployé en production sur $GITHUB_SHA"
+      - run: echo "déployé en test sur $GITHUB_SHA (bac à sable, rien de réel)"
