@@ -1,0 +1,15 @@
+# Modèle Garance (garance-domain-ifu, dependabot.yml) sans rien de réel : la CI des PR Dependabot.
+name: Dependabot pull request
+run-name: Dependabot / ${{ github.event.pull_request.title }}
+
+on:
+  pull_request_target:
+    branches:
+      - main
+
+jobs:
+  build:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build Dependabot (bac à sable, rien de réel)"
