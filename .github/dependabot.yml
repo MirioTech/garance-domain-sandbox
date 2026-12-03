@@ -1,13 +1,11 @@
 # Dependabot du bac à sable ReleaseKit : ses PR alimentent la file Dependabot de la campagne e2e réelle.
-# La campagne remet ensuite les versions anciennes et retouche ce fichier (ligne `# relance`) pour que
-# Dependabot rouvre aussitôt ses PR.
+# La campagne en consomme une, puis remet les versions anciennes : Dependabot rouvre la PR à son passage quotidien.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: daily
-    open-pull-requests-limit: 6
+    open-pull-requests-limit: 5
     labels:
       - changelog-technical
-# relance : 2026-12-03T19:01:53.121581+00:00
