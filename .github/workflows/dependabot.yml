@@ -1,9 +1,12 @@
 # Modèle Garance (garance-domain-ifu, dependabot.yml) sans rien de réel : la CI des PR Dependabot.
+# Écart assumé : `pull_request` au lieu de `pull_request_target`. Chez Garance, `pull_request_target` donne à cette
+# CI les secrets npm ; ici rien n'en a besoin, et le déclencheur `pull_request_target` finissait en
+# `startup_failure` sur les PR Dependabot du bac à sable, ce qui mettait leur item de file en échec (« Checks en échec »).
 name: Dependabot pull request
 run-name: Dependabot / ${{ github.event.pull_request.title }}
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
 
