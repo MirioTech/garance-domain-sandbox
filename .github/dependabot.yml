@@ -7,7 +7,7 @@ updates:
     directory: /
     schedule:
       interval: daily
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 6
     labels:
       - changelog-technical
 # relance : 2026-12-03T19:01:53.121581+00:00
