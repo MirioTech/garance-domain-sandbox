@@ -1,0 +1,12 @@
+{
+  "name": "garance-domain-sandbox",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bac à sable ReleaseKit : dépendances volontairement anciennes, mises à jour par Dependabot puis fusionnées par la file Dependabot de ReleaseKit (campagne e2e réelle, e2e/README.md § Mode réel). Aucun code réel.",
+  "dependencies": {
+    "dayjs": "1.10.0",
+    "ms": "2.0.0",
+    "semver": "6.0.0",
+    "uuid": "8.0.0"
+  }
+}
