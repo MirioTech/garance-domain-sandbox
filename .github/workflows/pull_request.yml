@@ -1,0 +1,30 @@
+# Modèle Garance (garance-domain-ifu, pull_request.yml) sans rien de réel : les jobs de la PR sont sautés pour
+# Dependabot, `validate-pr` tourne toujours. Sa suite de vérifications terminée débloque la file Dependabot de
+# ReleaseKit après un rebasage (check_suite.completed).
+name: Pull request deployment
+run-name: PR / ${{ github.event.pull_request.title }}
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  lint:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "lint (bac à sable, rien de réel)"
+
+  build:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build (bac à sable, rien de réel)"
+
+  validate-pr:
+    if: always()
+    needs: [lint, build]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "PR validée (bac à sable, rien de réel)"
